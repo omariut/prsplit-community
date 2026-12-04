@@ -1,0 +1,41 @@
+name: Bad split
+description: The split plan didn't make sense
+labels: [bad-split]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks! Bad-split reports are the most useful thing you can send us. Please don't paste private code.
+  - type: input
+    id: link
+    attributes:
+      label: Link to the plan comment (if public)
+      placeholder: https://github.com/owner/repo/pull/123#issuecomment-...
+  - type: input
+    id: size
+    attributes:
+      label: About how big was the PR?
+      placeholder: e.g. 40 files, +1,200 / -300 lines
+  - type: checkboxes
+    id: problems
+    attributes:
+      label: What was wrong?
+      options:
+        - label: Too many PRs
+        - label: Too few PRs
+        - label: Changes that belong together were split apart
+        - label: Unrelated changes were grouped together
+        - label: The order of the PRs was wrong
+        - label: A PR was too tiny to be worth reviewing
+        - label: PR titles or descriptions were unclear
+  - type: textarea
+    id: better
+    attributes:
+      label: How would you have split it?
+      description: A short list is fine, e.g. "1) database, 2) API, 3) UI".
+    validations:
+      required: true
+  - type: dropdown
+    id: plan
+    attributes:
+      label: Your plan
+      options: [Free, Paid, Premium, Not sure]
